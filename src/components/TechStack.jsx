@@ -1,14 +1,10 @@
 import React from 'react';
-import cppIcon from '../assets/c++.png';
-import javaIcon from '../assets/java.png';
 import htmlIcon from '../assets/html.png';
 import cssIcon from '../assets/css.png';
 import jsIcon from '../assets/js.png';
 import phpIcon from '../assets/php.png';
 import laravelIcon from '../assets/laravel.png';
-import bootstrapIcon from '../assets/bootstrap.png';
 import tailwindIcon from '../assets/tailwind.png';
-import dartIcon from '../assets/dart.png';
 import flutterIcon from '../assets/flutter.png';
 import pythonIcon from '../assets/py.png';
 import mysqlIcon from '../assets/mysql.png';
@@ -20,36 +16,49 @@ import reactIcon from '../assets/react.svg';
 
 const TechStack = () => {
   const techStack = [
-    { name: 'C++', icon: cppIcon },
-    { name: 'Java', icon: javaIcon },
+    { name: 'Go (Fiber)', badge: 'GO', color: '#00ADD8' },
+    { name: 'Laravel', icon: laravelIcon },
+    { name: 'PHP', icon: phpIcon },
+    { name: 'PostgreSQL', badge: 'PG', color: '#336791' },
+    { name: 'MySQL', icon: mysqlIcon },
+    { name: 'Redis', badge: 'RD', color: '#DC382D' },
+    { name: 'RabbitMQ', badge: 'MQ', color: '#FF6600' },
+    { name: 'Vue.js', badge: 'VUE', color: '#42B883' },
+    { name: 'Next.js', badge: 'NXT', color: '#E9E3DD' },
+    { name: 'React', icon: reactIcon },
+    { name: 'TypeScript', badge: 'TS', color: '#3178C6' },
+    { name: 'JavaScript', icon: jsIcon },
+    { name: 'Tailwind CSS', icon: tailwindIcon },
     { name: 'HTML', icon: htmlIcon },
     { name: 'CSS', icon: cssIcon },
-    { name: 'JavaScript', icon: jsIcon },
-    { name: 'PHP', icon: phpIcon },
-    { name: 'Laravel', icon: laravelIcon },
-    { name: 'Bootstrap', icon: bootstrapIcon },
-    { name: 'Tailwind CSS', icon: tailwindIcon },
-    { name: 'Dart', icon: dartIcon },
-    { name: 'Flutter', icon: flutterIcon },
-    { name: 'Python', icon: pythonIcon },
-    { name: 'MySQL', icon: mysqlIcon },
-    { name: 'Firebase', icon: firebaseIcon },
+    { name: 'Docker', badge: 'DKR', color: '#2496ED' },
     { name: 'Git & GitHub', icon: gitIcon },
-    { name: 'Figma', icon: figmaIcon },
-    { name: 'Linux', icon: linuxIcon },
-    { name: 'React', icon: reactIcon }
+    { name: 'Linux (Ubuntu)', icon: linuxIcon },
+    { name: 'Flutter', icon: flutterIcon },
+    { name: 'Firebase', icon: firebaseIcon },
+    { name: 'Python', icon: pythonIcon },
+    { name: 'Power BI', badge: 'PBI', color: '#F2C811' },
+    { name: 'Figma', icon: figmaIcon }
   ];
 
-  // Duplicate the array to create seamless scrolling
   const duplicatedTechStack = [...techStack, ...techStack];
 
   return (
-    <section className="tech-stack">
+    <section className="tech-stack" aria-label="Technical Skills">
       <div className="tech-scroll-container">
         {duplicatedTechStack.map((tech, index) => (
           <div key={index} className="tech-item">
-            <div className="tech-icon"> 
+            <div className="tech-icon">
+              {tech.icon ? (
                 <img src={tech.icon} alt={tech.name} />
+              ) : (
+                <span
+                  className="tech-monogram"
+                  style={{ borderColor: tech.color, color: tech.color }}
+                >
+                  {tech.badge}
+                </span>
+              )}
             </div>
             <span className="tech-name">{tech.name}</span>
           </div>
